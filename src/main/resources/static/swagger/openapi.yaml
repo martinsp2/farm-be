@@ -1,0 +1,616 @@
+openapi: 3.0.3
+info:
+  title: Farm Microservice API
+  version: v1
+  description: REST API documentation for auth, fields, cattle, crops, and media endpoints.
+servers:
+  - url: /
+    description: Default server
+security:
+  - bearerAuth: []
+
+paths:
+  /api/v1/auth/register:
+    post:
+      tags: [Authentication]
+      summary: Register user
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User registered
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /api/v1/auth/login:
+    post:
+      tags: [Authentication]
+      summary: Login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /api/v1/fields:
+    get:
+      tags: [Fields]
+      summary: List fields
+      responses:
+        '200':
+          description: Fields list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FieldResponse'
+    post:
+      tags: [Fields]
+      summary: Create field
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FieldWriteRequest'
+      responses:
+        '201':
+          description: Field created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FieldResponse'
+
+  /api/v1/fields/{id}:
+    get:
+      tags: [Fields]
+      summary: Get field by id
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Field details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FieldResponse'
+    put:
+      tags: [Fields]
+      summary: Update field
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FieldWriteRequest'
+      responses:
+        '200':
+          description: Field updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FieldResponse'
+    delete:
+      tags: [Fields]
+      summary: Delete field
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          description: Field deleted
+
+  /api/v1/fields/{id}/images:
+    post:
+      tags: [Fields]
+      summary: Upload field image
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required: [file]
+      responses:
+        '201':
+          description: Image uploaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImageUploadResponse'
+
+  /api/v1/cattle:
+    get:
+      tags: [Cattle]
+      summary: List cattle
+      responses:
+        '200':
+          description: Cattle list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CattleResponse'
+    post:
+      tags: [Cattle]
+      summary: Create cattle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CattleWriteRequest'
+      responses:
+        '201':
+          description: Cattle created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CattleResponse'
+
+  /api/v1/cattle/{id}:
+    get:
+      tags: [Cattle]
+      summary: Get cattle by id
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Cattle details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CattleResponse'
+    put:
+      tags: [Cattle]
+      summary: Update cattle
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CattleWriteRequest'
+      responses:
+        '200':
+          description: Cattle updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CattleResponse'
+    delete:
+      tags: [Cattle]
+      summary: Delete cattle
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          description: Cattle deleted
+
+  /api/v1/cattle/{id}/move:
+    post:
+      tags: [Cattle]
+      summary: Move cattle to field
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MoveCattleRequest'
+      responses:
+        '200':
+          description: Cattle moved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CattleResponse'
+
+  /api/v1/cattle/{id}/images:
+    post:
+      tags: [Cattle]
+      summary: Upload cattle image
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+              required: [file]
+      responses:
+        '201':
+          description: Image uploaded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImageUploadResponse'
+
+  /api/v1/crops:
+    get:
+      tags: [Crops]
+      summary: List crops
+      responses:
+        '200':
+          description: Crops list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CropResponse'
+    post:
+      tags: [Crops]
+      summary: Create crop
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CropWriteRequest'
+      responses:
+        '201':
+          description: Crop created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CropResponse'
+
+  /api/v1/crops/{id}:
+    get:
+      tags: [Crops]
+      summary: Get crop by id
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Crop details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CropResponse'
+    put:
+      tags: [Crops]
+      summary: Update crop
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CropWriteRequest'
+      responses:
+        '200':
+          description: Crop updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CropResponse'
+    delete:
+      tags: [Crops]
+      summary: Delete crop
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          description: Crop deleted
+
+  /api/v1/media/{filename}:
+    get:
+      tags: [Media]
+      summary: Get media by filename
+      security: []
+      parameters:
+        - in: path
+          name: filename
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Media file
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdPath:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+
+  schemas:
+    LocationPoint:
+      type: object
+      properties:
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+
+    RegisterRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+      required: [username, password]
+
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required: [username, password]
+
+    AuthResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        tokenType:
+          type: string
+        expiresInSeconds:
+          type: integer
+          format: int64
+        username:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+
+    FieldWriteRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        areaHectares:
+          type: number
+        centerLocation:
+          $ref: '#/components/schemas/LocationPoint'
+        boundaryCoordinates:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocationPoint'
+      required: [name, areaHectares, centerLocation, boundaryCoordinates]
+
+    CropFieldRegistrationResponse:
+      type: object
+      properties:
+        registeredAt:
+          type: string
+          format: date-time
+        cropId:
+          type: string
+        cropType:
+          type: string
+          enum: [CORN, WHEAT, BARLEY, SOYBEAN, POTATO, RICE, SUNFLOWER, GRASS, OTHER]
+        plantDate:
+          type: string
+          format: date
+        collectDate:
+          type: string
+          format: date
+          nullable: true
+        plantYear:
+          type: integer
+        fieldId:
+          type: string
+        fieldName:
+          type: string
+        revenue:
+          type: number
+          nullable: true
+
+    FieldResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        areaHectares:
+          type: number
+        centerLocation:
+          $ref: '#/components/schemas/LocationPoint'
+        boundaryCoordinates:
+          type: array
+          items:
+            $ref: '#/components/schemas/LocationPoint'
+        imageUrls:
+          type: array
+          items:
+            type: string
+        cropRegistrations:
+          type: array
+          items:
+            $ref: '#/components/schemas/CropFieldRegistrationResponse'
+
+    CattleMovementResponse:
+      type: object
+      properties:
+        movedAt:
+          type: string
+          format: date-time
+        fromFieldId:
+          type: string
+          nullable: true
+        fromFieldName:
+          type: string
+          nullable: true
+        toFieldId:
+          type: string
+          nullable: true
+        toFieldName:
+          type: string
+          nullable: true
+
+    CattleWriteRequest:
+      type: object
+      properties:
+        tagNumber:
+          type: string
+        name:
+          type: string
+        breed:
+          type: string
+        birthDate:
+          type: string
+          format: date
+        fieldId:
+          type: string
+          nullable: true
+        lastKnownLocation:
+          $ref: '#/components/schemas/LocationPoint'
+      required: [tagNumber, name, birthDate, lastKnownLocation]
+
+    CattleResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        tagNumber:
+          type: string
+        name:
+          type: string
+        breed:
+          type: string
+          nullable: true
+        birthDate:
+          type: string
+          format: date
+        fieldId:
+          type: string
+          nullable: true
+        lastKnownLocation:
+          $ref: '#/components/schemas/LocationPoint'
+        imageUrls:
+          type: array
+          items:
+            type: string
+        fieldMovements:
+          type: array
+          items:
+            $ref: '#/components/schemas/CattleMovementResponse'
+
+    MoveCattleRequest:
+      type: object
+      properties:
+        targetFieldId:
+          type: string
+      required: [targetFieldId]
+
+    CropWriteRequest:
+      type: object
+      properties:
+        cropType:
+          type: string
+          enum: [CORN, WHEAT, BARLEY, SOYBEAN, POTATO, RICE, SUNFLOWER, GRASS, OTHER]
+        plantDate:
+          type: string
+          format: date
+        collectDate:
+          type: string
+          format: date
+          nullable: true
+        fieldId:
+          type: string
+        revenue:
+          type: number
+          nullable: true
+      required: [cropType, plantDate, fieldId]
+
+    CropResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        cropType:
+          type: string
+          enum: [CORN, WHEAT, BARLEY, SOYBEAN, POTATO, RICE, SUNFLOWER, GRASS, OTHER]
+        plantDate:
+          type: string
+          format: date
+        collectDate:
+          type: string
+          format: date
+          nullable: true
+        plantYear:
+          type: integer
+        fieldId:
+          type: string
+        fieldName:
+          type: string
+          nullable: true
+        revenue:
+          type: number
+          nullable: true
+        fieldRegistrations:
+          type: array
+          items:
+            $ref: '#/components/schemas/CropFieldRegistrationResponse'
+
+    ImageUploadResponse:
+      type: object
+      properties:
+        imageUrl:
+          type: string
+
